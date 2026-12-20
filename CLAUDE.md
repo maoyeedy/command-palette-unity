@@ -9,7 +9,7 @@ Command Palette extension: lists Unity Hub projects (`%APPDATA%\UnityHub\hub.db`
 
 Read before acting: `docs/PRODUCT.md` (scope, UX), `docs/ROADMAP.md` (roadmap).
 Topic docs: `docs/DEPENDENCIES.md`, `docs/TROUBLESHOOTING.md`, `docs/PUBLISHING.md`, `docs/ctx7.md`.
-Shared dev docs: see `../../CLAUDE.md` for paths to `docs/cmdpal-dev.md` and `docs/dependency-rules.md`.
+Shared dev docs: named in the farm's `CLAUDE.md` (walk up from this repo to find it).
 
 ## Invariants
 
@@ -24,4 +24,4 @@ Shared dev docs: see `../../CLAUDE.md` for paths to `docs/cmdpal-dev.md` and `do
 - Never run, require or bundle the Unity CLI (`unity`); `docs/reference/unity/cli.md` is reference only.
 - Details pane metadata: use `DetailsTags` (`[new Tag(value)]`) for plain-text rows and `DetailsLink` only with a valid absolute `Uri`.
 - No Markdown under `UnityExtension/`.
-- Read upstream source via the farm's `powertoys/` sparse checkout (see `../../CLAUDE.md` for path), never a repo-local `./vendor/` checkout.
+- Read upstream source via the farm's `powertoys/` sparse checkout, never a repo-local `./vendor/` checkout.
