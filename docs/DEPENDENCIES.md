@@ -13,15 +13,14 @@ package versions live in `Directory.Packages.props`.
 dotnet package list --outdated --project UnityExtension/UnityExtension.csproj
 dotnet package update <PackageId>@<version> --project UnityExtension/UnityExtension.csproj
 dotnet tool update --local csharpier   # --local is required, else the global manifest is updated
-dotnet tool update --local dotnet-outdated-tool
 dotnet tool restore
 ```
 
 `dotnet package update` accepts an exact version and is the per-package path. It rewrites the
 formatting of `Directory.Packages.props` (drops blank lines and the trailing newline), so check
-`git diff` and restore them. `dotnet tool run dotnet-outdated --upgrade --version-lock Minor
---exclude <PackageId>` does bulk upgrades; it does not know about the PowerToys pins below, so never
-accept its result unreviewed.
+`git diff` and restore them. For bulk upgrades use the farm script from the farm root:
+`pwsh scripts/bump-all.ps1 -WhatIf` previews every clone at once and enforces the PowerToys pins
+below; run it without `-WhatIf` to apply.
 
 Never touch `<Version>`, `<AssemblyVersion>`, `<FileVersion>` or the manifest `Identity Version`:
 those are the extension's own version. Leave `rollForward` values in `dotnet-tools.json` alone.
