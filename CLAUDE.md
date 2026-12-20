@@ -1,7 +1,7 @@
 # Command Palette Unity Extension
 
-Repo-specific invariants for the Unity extension. Shared conventions and upstream
-reference paths: [`../../CLAUDE.md`](../../CLAUDE.md).
+Repo-specific invariants for the Unity extension. Shared upstream refs:
+[`../../CLAUDE.md`](../../CLAUDE.md).
 
 Solo-developer repo: direct push to `master` is the default. Release tags (`v*`) are protected.
 
@@ -9,7 +9,6 @@ Command Palette extension: lists Unity Hub projects (`%APPDATA%\UnityHub\hub.db`
 
 Read before acting: `docs/PRODUCT.md` (scope, UX), `docs/ROADMAP.md` (roadmap).
 Topic docs: `docs/DEPENDENCIES.md`, `docs/TROUBLESHOOTING.md`, `docs/PUBLISHING.md`, `docs/ctx7.md`.
-Shared dev docs: named in the farm's `CLAUDE.md` (walk up from this repo to find it).
 
 ## Invariants
 
