@@ -15,7 +15,7 @@ Command Palette extension for opening Unity Hub recent projects.[^1]
 
 ### Microsoft Store
 
-Get it from the [Microsoft Store](https://apps.microsoft.com/store/detail/app/9NVSJZ72LTZ3).
+[![Get it from Microsoft](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/store/detail/app/9NVSJZ72LTZ3)
 
 Tagged builds are also archived on [Releases](https://github.com/maoyeedy/CommandPaletteUnity/releases) as an internal snapshot; they are not a supported install path.
 
