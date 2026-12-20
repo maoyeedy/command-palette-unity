@@ -18,8 +18,8 @@ Command Palette extension for opening Unity Hub recent projects.[^1]
 
 Tagged builds are also archived on [Releases](https://github.com/maoyeedy/command-palette-unity/releases) as an internal snapshot; they are not a supported install path.
 
-## Contributing and development
+## Development
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
+See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
 
 [^1]: Not affiliated with Unity Technologies. This extension uses local Unity Hub data only. Its writes touch nothing but Hub's own project list: adding the projects you pick, and removing the ones you remove.
