@@ -1,12 +1,12 @@
 # Dependencies
 
-How to update NuGet packages, local tools, the git hook tools and the Windows SDK. Follow it when a
-package, local tool or hook pin looks stale, when `just pins` or the `PowerToys pins` workflow
+How to update NuGet packages, local tools and the Windows SDK. Follow it when a
+package or local tool looks stale, when `just pins` or the `PowerToys pins` workflow
 reports a mismatch, or before a release.
 
 ## Order
 
-NuGet first (affects compilation), then local tools, then the hook tool pins, then validate. All
+NuGet first (affects compilation), then local tools, then validate. All
 package versions live in `Directory.Packages.props`.
 
 ```bash
@@ -15,7 +15,6 @@ dotnet package update <PackageId>@<version> --project UnityExtension/UnityExtens
 dotnet tool update --local csharpier   # --local is required, else the global manifest is updated
 dotnet tool update --local dotnet-outdated-tool
 dotnet tool restore
-# actionlint/gitleaks: bump the constants in .githooks/pins.ps1, then `just doctor` and `just check`
 ```
 
 `dotnet package update` accepts an exact version and is the per-package path. It rewrites the

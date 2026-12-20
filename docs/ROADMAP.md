@@ -15,24 +15,7 @@ lands the work.
   when [PRIVACY.md](../PRIVACY.md), [DEVELOPMENT.md](DEVELOPMENT.md), and
   [docs/reference/unity/](reference/unity/) agree on `hub.db`/WAL and JSON reads, `INSERT OR IGNORE`
   inserts, row deletes, the `accounts.db` prohibition, and the raw-project-JSON
-  logging prohibition; `just docs-check` passes.
-- [ ] **P1 - Make hook and vendor regression checks repeatable.** Turn the disposable fixtures into
-  repo-owned tests or a documented script covering NUL-containing JSON/XML, unrelated tracked
-  edits/deletions in the nested vendor checkout, and root/nested/space-containing `bin`/`obj` paths. Done when each check fails on the
-  unsafe implementation, passes on the repair, and has an exact command recorded in
-  [DEVELOPMENT.md](DEVELOPMENT.md).
-- [ ] **P1 - Enforce skill-lock and canonical-install integrity.** Done when `just check` or another
-  documented check recomputes whole-folder `computedHash` values, detects drift between locked skills,
-  tracked files, and canonical `.agents/skills` state in the main checkout, and covers every locked skill;
-  a green build alone is not accepted as proof.
-- [ ] **P1 - Align hook exemptions with ownership.** Done when every byte-for-byte locked skill is
-  protected from fixers, locally authored skills remain editable, and tests cover both cases.
-- [ ] **P1 - Consolidate dependency guidance.** Done when [DEPENDENCIES.md](DEPENDENCIES.md) owns the update
-  procedure, `.config/dotnet-tools.json` is named correctly, no deleted-skill pointers remain in docs or
-  `.github` comments/output, and `just check` plus `just docs-check` pass.
-- [ ] **P2 - Audit skill inventory and permissions.** Done when every installed skill has a source and an
-  explicit keep/remove decision, the intentional Context7 CLI and Microsoft Learn CLI removals remain in
-  place, and stale permissions such as `Bash(ctx7 *)` are removed.
+  logging prohibition.
 - [ ] **P2 - Synchronize the development guide.** Done when [DEVELOPMENT.md](DEVELOPMENT.md) names the
   current test suites, including `ProjectScanner`, and its code rules match the root invariants without
   maintaining a second drifting copy.

@@ -23,7 +23,7 @@ and the packaging parts of the csproj should stay close to it; diff against it w
 Install with winget, then run `just doctor`. Windows App Runtime, VCLibs and UI.Xaml arrive as MSIX
 dependencies; do not install them by hand.
 
-First checkout: `just hooks` once per clone.
+First checkout: run `just doctor` to audit the environment.
 
 ```powershell
 winget install --exact --id Microsoft.WindowsSDK.10.0.26100 --version 10.0.26100.7705 --source winget
@@ -52,7 +52,6 @@ Repo-specific additions:
 
 - `just editors` lists usable editors from the installer registry (read-only)
 - `just hubfacts` prints masked local Hub facts used in `docs/reference/unity/` (read-only)
-- `just vendor` / `just vendor-update` are deprecated -- use `../../../powertoys/` instead
 
 ## Test
 

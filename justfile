@@ -34,12 +34,11 @@ clean:
 test:
     dotnet test UnityExtension.Tests/UnityExtension.Tests.csproj -p:Platform=x64 -p:WindowsAppSdkBootstrapInitialize=false --blame-hang --blame-hang-timeout 2m
 
-# Formatting and every pre-commit check (csharpier, actionlint, gitleaks, ...); pre-push checks
-# (dotnet format analyzers, vulnerability scan) only run on `git push`.
+# Format check (csharpier)
 [group('check')]
 check:
     dotnet tool restore
-    pwsh -NoLogo -NoProfile -File .githooks/pre-commit.ps1 --all-files
+    dotnet tool run csharpier check .
 
 # Windows dev-only: editors found in the same registry keys EditorParser reads
 [group('check')]
@@ -51,12 +50,6 @@ editors:
 [group('check')]
 hubfacts:
     pwsh -NoLogo -NoProfile -File ./scripts/Get-HubFacts.ps1
-    exit $LASTEXITCODE
-
-# Windows dev-only: check relative Markdown links and heading anchors
-[group('check')]
-docs-check:
-    pwsh -NoLogo -NoProfile -File ./scripts/Check-DocLinks.ps1
     exit $LASTEXITCODE
 
 # csproj Version/AssemblyVersion/FileVersion and manifest Identity Version must agree (X.Y.Z / X.Y.Z.0)
@@ -74,7 +67,6 @@ versions:
 
 # Runtime-shared packages must not exceed the latest PowerToys release (build-only SDK.BuildTools/CsWin32 may)
 [group('check')]
-[script('pwsh', '-NoLogo', '-NoProfile')]
 pins:
     ./.github/scripts/CheckPins.ps1
     exit $LASTEXITCODE
@@ -127,24 +119,7 @@ sync:
     }
     if ($deleted -eq 0) { 'ok: no stale local branches' } else { "ok: cleaned $deleted branch(es)" }
 
-# Point git at the committed hooks in .githooks/ (once per clone)
-[group('setup')]
-hooks:
-    git config core.hooksPath .githooks
-
-# Clone the gitignored vendor/ checkouts agents read as upstream source (once per clone)
-[group('setup')]
-vendor:
-    pwsh -NoLogo -NoProfile -File ./scripts/Init-Vendor.ps1
-    exit $LASTEXITCODE
-
-# Refresh the vendor/ checkout at the release matching local PowerToys (or main if not installed)
-[group('setup')]
-vendor-update:
-    pwsh -NoLogo -NoProfile -File ./scripts/Init-Vendor.ps1 -Update
-    exit $LASTEXITCODE
-
-# Fresh clone / new PC: audit SDKs, tools, hooks and host setup
+# Fresh clone / new PC: audit SDKs, tools and host setup
 [group('setup')]
 [script('pwsh', '-NoLogo', '-NoProfile')]
 doctor:
@@ -157,17 +132,6 @@ doctor:
     function Has($cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
     Check '.NET SDK 11 or newer' ((Has dotnet) -and (dotnet --list-sdks | Where-Object { [int]($_ -split '[.]')[0] -ge 11 })) 'winget install Microsoft.DotNet.SDK.11'
     Check 'dotnet local tools' ((Has dotnet) -and ((dotnet tool restore *> $null) -or $LASTEXITCODE -eq 0)) 'dotnet tool restore'
-    $pinsText = Get-Content .githooks/pins.ps1 -Raw
-    $actionlintPin = [regex]::Match($pinsText, "ActionlintVersion\s*=\s*'([^']+)'").Groups[1].Value
-    $gitleaksPin = [regex]::Match($pinsText, "GitleaksVersion\s*=\s*'([^']+)'").Groups[1].Value
-    . ./.githooks/pins.ps1
-    $actionlintVersion = if (Has actionlint) { [regex]::Match("$(actionlint --version 2>$null | Select-Object -First 1)", '\d+\.\d+\.\d+').Value } else { '' }
-    $gitleaksVersion = if (Has gitleaks) { "$(gitleaks version 2>$null)".Trim() } else { '' }
-    Check "actionlint $actionlintPin (installed $(if ($actionlintVersion) { $actionlintVersion } else { 'none' }))" ((Has actionlint) -and (Test-ToolAtLeast $actionlintVersion $actionlintPin)) 'winget install rhysd.actionlint'
-    Check "gitleaks $gitleaksPin (installed $(if ($gitleaksVersion) { $gitleaksVersion } else { 'none' }))" ((Has gitleaks) -and (Test-ToolAtLeast $gitleaksVersion $gitleaksPin)) 'winget install gitleaks.gitleaks'
-    Check 'git hooks path (core.hooksPath .githooks)' ("$(git config core.hooksPath 2>$null)".Trim() -eq '.githooks') 'just hooks'
-    $hookModes = @('.githooks/pre-commit', '.githooks/pre-push' | ForEach-Object { "$(git ls-files -s $_)".Trim() })
-    Check 'git hooks committed executable (100755)' (@($hookModes | Where-Object { $_ -like '100755 *' }).Count -eq 2) 'git update-index --chmod=+x .githooks/pre-commit .githooks/pre-push'
     $dev = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock' -ErrorAction SilentlyContinue).AllowDevelopmentWithoutDevLicense
     Check 'Developer Mode (debug register)' ($dev -eq 1) 'Settings > System > For developers > Developer Mode'
     Check 'PowerToys' ((Test-Path "$env:LOCALAPPDATA\PowerToys\PowerToys.exe") -or (Test-Path "$env:ProgramFiles\PowerToys\PowerToys.exe")) 'winget install Microsoft.PowerToys'

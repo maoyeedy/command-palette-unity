@@ -17,8 +17,8 @@ features. Paths use `<user>`, `<project>`, `<version>` and `<install dir>` place
 | [community.md](community.md) | Third-party launchers: launch args, extra data sources, pitfalls |
 | [rea.md](rea.md) | rea toolkit: which tools help audit Hub, and how to run them safely |
 
-Re-audit after a Hub or CLI upgrade with the `unity-hub-audit` skill. For quick local fact gathering,
-`just editors`, `just hubfacts` and `just docs-check` are Windows dev-only helpers (see `scripts/`).
+Re-audit after a Hub or CLI upgrade. For quick local fact gathering,
+`just editors` and `just hubfacts` are Windows dev-only helpers (see `scripts/`).
 
 ## Versions covered
 
