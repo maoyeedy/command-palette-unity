@@ -127,6 +127,8 @@ The workflow's `PACKAGE_DIR` must stay absolute (`${{ github.workspace }}\...`):
 
 **Dry run:** `gh workflow run release-msix.yml --ref <branch>` (or Actions > Release MSIX > Run workflow) builds, signs, verifies and uploads the artifact without creating a release or touching the Store. Use it to test workflow changes (including action bumps) before tagging; the GitHub release and `store-publish` steps run only for tags.
 
+**Shared workflow:** `release-msix.yml` is a thin caller for the reusable workflow in the public `maoyeedy/cmdpal-workflows` repo (`.github/workflows/release-msix.yml@main`; public callers cannot call workflows in private repos, hence the dedicated public repo). Per-product values are caller inputs; the job split and logic live there so one fix reaches every extension repo.
+
 **Re-pointing a tag:** the `protect-release-tags` ruleset blocks deleting or updating `v*` tags, and a run that fails at startup cannot be retried. To redo a tag, temporarily set the ruleset's enforcement to Disabled (repo Settings > Rules > Rulesets, not the read-only Rules page), then `git tag -f vX.Y.Z && git push origin :refs/tags/vX.Y.Z && git push origin vX.Y.Z`, then set it back to Active. Prefer the dry run so this is rarely needed.
 
 ### Microsoft Store updates (automated)
