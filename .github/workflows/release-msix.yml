@@ -11,9 +11,6 @@ on:
   push:
     tags:
       - "v[0-9]*"
-    # TEMPORARY validation trigger on the migration branch; removed before merge.
-    branches:
-      - ci/shared-release-workflow
   # Dry run: builds, signs, verifies and uploads the artifact without creating a release or touching the Store.
   workflow_dispatch:
 
