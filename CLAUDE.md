@@ -24,4 +24,4 @@ Shared dev docs: named in the farm's `CLAUDE.md` (walk up from this repo to find
 - Never run, require or bundle the Unity CLI (`unity`); `docs/reference/unity/cli.md` is reference only.
 - Details pane metadata: use `DetailsTags` (`[new Tag(value)]`) for plain-text rows and `DetailsLink` only with a valid absolute `Uri`.
 - No Markdown under `UnityExtension/`.
-- Read upstream source via the farm's `powertoys/` sparse checkout, never a repo-local `./vendor/` checkout.
+- Read upstream source via the farm's `upstreams/powertoys/` sparse checkout, never a repo-local `./vendor/` checkout.

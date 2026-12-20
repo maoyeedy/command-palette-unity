@@ -39,8 +39,8 @@ winget install --exact --id 9P53PC5S0PHJ --source msstore
 ### Upstream source
 
 Agents read the Command Palette SDK, Toolkit, and extension template from the farm's
-sparse checkout at `../../../powertoys/` (gitignored at farm level). Update with
-`git -C ../../../powertoys pull`.
+sparse checkout at `upstreams/powertoys/` (gitignored at farm level). Update with
+`git pull` in that directory.
 
 The CmdPal gallery fork (`maoyeedy/CmdPal-Extensions`) is not cloned locally; clone it on demand
 only when gallery metadata changes (see [PUBLISHING.md](PUBLISHING.md#cmdpal-gallery)).
