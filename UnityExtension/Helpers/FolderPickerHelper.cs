@@ -64,20 +64,16 @@ internal static class FolderPickerHelper
         try
         {
             var clsid = typeof(FileOpenDialog).GUID;
-            var iid = typeof(IFileOpenDialog).GUID;
-            var hr = PInvoke.CoCreateInstance(
+            var hr = PInvoke.CoCreateInstance<IFileOpenDialog>(
                 in clsid,
                 null,
                 CLSCTX.CLSCTX_INPROC_SERVER,
-                in iid,
-                out var rawDialog
+                out dialog
             );
-            if (hr.Failed || rawDialog is null)
+            if (hr.Failed || dialog is null)
             {
                 return [];
             }
-
-            dialog = (IFileOpenDialog*)rawDialog;
 
             dialog->GetOptions(out var options);
             options |=
