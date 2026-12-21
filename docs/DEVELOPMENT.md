@@ -17,7 +17,7 @@ Run `just doctor`. First checkout: `just doctor` audits the environment.
 
 ## Daily loop
 
-`just build`, `just test`, `just check`, `just register` (approval-gated).
+`just build`, `just test`, `just check`; run `just register` after code changes so CmdPal picks up the latest build.
 Repo-specific: `just editors`, `just hubfacts` (read-only).
 
 ## Test
