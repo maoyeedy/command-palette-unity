@@ -1,25 +1,39 @@
-# Command Palette (CmdPal) Unity Extension
+# Project Launcher for Unity
 
-Command Palette extension for opening Unity Hub recent projects.[^1]
+A PowerToys Command Palette extension that lets Unity developers find and open their projects without opening Unity Hub.
 
-![Screenshot](docs/assets/Screenshot.png)
+![Command Palette listing projects with their editor versions and a details pane](docs/assets/Screenshot.png)
 
-## Installation
+## Start
 
-### Requirements
-- [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/) with Command Palette enabled
-- Unity Hub 3 or 4 with recent projects history
+[![Get it from Microsoft](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/detail/9nvsjz72ltz3)
 
-> Unity Hub not required in background - extension launches editor directly.
+Then open Command Palette and run **Unity Projects**.
 
-### Microsoft Store
+The Microsoft Store is the only supported install. The packages on [Releases](https://github.com/maoyeedy/command-palette-unity/releases) are snapshots of tagged builds.
 
-[![Get it from Microsoft](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/store/detail/app/9NVSJZ72LTZ3)
+## What it does
 
-Tagged builds are also archived on [Releases](https://github.com/maoyeedy/command-palette-unity/releases) as an internal snapshot; they are not a supported install path.
+- Lists the projects Unity Hub knows about, by recency, name or editor version, with favorites first and version groups if you like.
+- Opens a project straight in its matching Unity Editor. If that version is missing, it can ask Unity Hub to install it.
+- Shows path, tags, Git repository, render pipeline and build target beside the list, when Hub has recorded them.
+- Opens the project folder, a console or the solution file, and copies the path.
+- Removes one, all missing or all entries from Unity Hub's list, after you confirm. Project folders are not deleted.
+- Adds projects from disk to Unity Hub's list: pick folders or scan a parent folder, then confirm the selection.
+
+## Good to know
+
+- Needs Windows 10 version 2004 or later (x64 or Arm64), [PowerToys](https://learn.microsoft.com/en-us/windows/powertoys/) with Command Palette enabled, and Unity Hub 3 or 4.
+- Adding and removing need Unity Hub 4. With Unity Hub 3 the list is read-only.
+- A project opens only with its exact editor version.
+- The folder scan goes four levels deep and shows at most 50 new projects.
+- The only Unity Hub data it changes is the project list, and only when you ask. Existing entries are never edited.
+- Your project data is not collected or sent anywhere: see the [privacy policy](PRIVACY.md).
 
 ## Development
 
-See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
-[^1]: Not affiliated with Unity Technologies. This extension uses local Unity Hub data only. Its writes touch nothing but Hub's own project list: adding the projects you pick, and removing the ones you remove.
+## License
+
+Open source under the [MIT license](LICENSE.md). Project Launcher for Unity is not sponsored by or affiliated with Unity Technologies or its affiliates. Unity is a trademark or registered trademark of Unity Technologies or its affiliates in the U.S. and elsewhere.
