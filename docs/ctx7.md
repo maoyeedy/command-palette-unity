@@ -10,8 +10,8 @@ Unpinned (track default branch); confirm API details against the installed packa
 | Microsoft.Windows.CsWinRT | `/microsoft/cswinrt` |
 | Microsoft.Windows.CsWin32 | `/microsoft/cswin32` |
 | Microsoft.Data.Sqlite | `/dotnet/docs` (docs/standard/data/sqlite) |
-| Shmuelie.WinRTServer | none; read its GitHub README |
+| Shmuelie.WinRTServer | `/shmuelie/shmuelie.winrtserver` |
 | xUnit | `/websites/xunit_net`; not `/xunit/xunit/v3_3_0_1` (v3) |
 | CSharpier | `/belav/csharpier` |
 | MSIX / AppxManifest | `/microsoftdocs/msix-docs` |
-| .NET SDK / dotnet CLI | `/dotnet/docs` |
+| .NET SDK / dotnet CLI | `/dotnet/docs`; file-based apps: `/dotnet/sdk` |
