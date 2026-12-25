@@ -8,7 +8,7 @@ A PowerToys Command Palette extension that lets Unity developers find and open t
 
 [![Get it from Microsoft](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/detail/9nvsjz72ltz3)
 
-Then open Command Palette and run **Unity Projects**.
+Then open Command Palette and run **Projects for Unity** (called "Unity Projects" up to version 1.1.0).
 
 The Microsoft Store is the only supported install. The packages on [Releases](https://github.com/maoyeedy/command-palette-unity/releases) are snapshots of tagged builds.
 
