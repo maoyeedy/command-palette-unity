@@ -8,7 +8,7 @@ Solo-developer repo: direct push to `master` is the default. Release tags (`v*`)
 Command Palette extension: lists Unity Hub projects (`%APPDATA%\UnityHub\hub.db`, Hub 3 fallback `projects-v1.json`) and opens them in the Unity Editor. Out-of-process COM server, MSIX-packaged, trimmed/AOT.
 
 Read before acting: `docs/PRODUCT.md` (scope, UX), `docs/ROADMAP.md` (roadmap).
-Topic docs: `docs/DEPENDENCIES.md`, `docs/TROUBLESHOOTING.md`, `docs/PUBLISHING.md`, `docs/ctx7.md`.
+Topic docs: `docs/TROUBLESHOOTING.md`, `docs/PUBLISHING.md`; package rules at farm `reference/dependencies.md`, Context7 IDs at farm `reference/ctx7.md`.
 
 ## Invariants
 
