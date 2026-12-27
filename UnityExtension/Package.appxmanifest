@@ -59,11 +59,11 @@
             <com:ExeServer
                             Executable="UnityExtension.exe"
                             Arguments="-RegisterProcessAsComServer"
-                            DisplayName="Unity Projects"
+                            DisplayName="Projects for Unity"
                         >
               <com:Class
                                 Id="69f66764-760b-4031-8f20-f71edef2dac5"
-                                DisplayName="Unity Projects"
+                                DisplayName="Projects for Unity"
                             />
             </com:ExeServer>
           </com:ComServer>
@@ -73,8 +73,8 @@
                         Name="com.microsoft.commandpalette"
                         Id="ID"
                         PublicFolder="Public"
-                        DisplayName="Unity Projects"
-                        Description="Unity projects extension for cmdpal"
+                        DisplayName="Projects for Unity"
+                        Description="Project Launcher for Unity"
                     >
             <uap3:Properties>
               <CmdPalProvider>

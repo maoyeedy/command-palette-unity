@@ -8,7 +8,7 @@ Solo-developer repo: direct push to `master` is the default. Release tags (`v*`)
 Command Palette extension: lists Unity Hub projects (`%APPDATA%\UnityHub\hub.db`, Hub 3 fallback `projects-v1.json`) and opens them in the Unity Editor. Out-of-process COM server, MSIX-packaged, trimmed/AOT.
 
 Read before acting: `docs/PRODUCT.md` (scope, UX), `docs/ROADMAP.md` (roadmap).
-Topic docs: `docs/DEPENDENCIES.md`, `docs/TROUBLESHOOTING.md`, `docs/PUBLISHING.md`, `docs/ctx7.md`.
+Topic docs: `docs/TROUBLESHOOTING.md`, `docs/PUBLISHING.md`; package rules at farm `reference/dependencies.md`, Context7 IDs at farm `reference/ctx7.md`.
 
 ## Invariants
 
@@ -23,4 +23,4 @@ Topic docs: `docs/DEPENDENCIES.md`, `docs/TROUBLESHOOTING.md`, `docs/PUBLISHING.
 - Never run, require or bundle the Unity CLI (`unity`); `docs/reference/unity/cli.md` is reference only.
 - Details pane metadata: use `DetailsTags` (`[new Tag(value)]`) for plain-text rows and `DetailsLink` only with a valid absolute `Uri`.
 - No Markdown under `UnityExtension/`.
-- Read upstream source via the farm's `upstreams/powertoys/` sparse checkout, never a repo-local `./vendor/` checkout.
+- Read upstream source via the farm's `upstream/powertoys/` sparse checkout, never a repo-local `./vendor/` checkout.

@@ -8,7 +8,9 @@ Single source for what the extension does and how it looks. What comes next is i
 Open any Unity project from Command Palette in one keystroke, without starting Unity Hub. The
 extension reads Hub's local data and starts the Unity Editor itself.
 
-Not affiliated with Unity Technologies. Local data only: no network, no Unity account.
+Project Launcher for Unity is not sponsored by or affiliated with Unity Technologies or its affiliates. Unity is a trademark or registered trademark of Unity Technologies or its affiliates in the U.S. and elsewhere.
+
+Local data only: no network, no Unity account.
 
 ## Scope decisions
 
@@ -25,7 +27,7 @@ Not affiliated with Unity Technologies. Local data only: no network, no Unity ac
 
 ## Current behavior
 
-One top-level command, **Unity Projects**, opens the page **Recent Unity Projects**.
+One top-level command, **Projects for Unity**, opens the page **Recent Unity Projects**.
 
 | Element | Behavior |
 |---|---|

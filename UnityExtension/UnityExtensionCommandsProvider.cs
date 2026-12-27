@@ -16,7 +16,7 @@ public partial class UnityExtensionCommandsProvider : CommandProvider
 
     public UnityExtensionCommandsProvider()
     {
-        DisplayName = "Unity Projects";
+        DisplayName = "Projects for Unity";
         Icon = Resources.IconUnity;
 
         Settings = new ExtensionSettings(_settingsManager);

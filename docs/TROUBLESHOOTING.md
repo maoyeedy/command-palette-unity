@@ -30,7 +30,7 @@ Check `EditorParser`: the project's exact version must be under
 
 ## Build fails: file is locked
 
-`MSB3021` / `MSB3027` "locked by: Unity Extension for Command Palette" means the extension is running
+`MSB3021` / `MSB3027` "locked by: Project Launcher for Unity" means the extension is running
 inside Command Palette and holds `UnityExtension.exe`. It is not a code error.
 
 Run `just register` (it removes the running registration, runs a normal Debug build, and reloads Command Palette -- do not chain `just build` right after it, as Command Palette immediately relaunches and re-locks `UnityExtension.exe`), or compile-check without registering into another folder: `just build <other dir>`.

@@ -24,6 +24,9 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
         Icon = Resources.IconUnity;
         Title = "Recent Unity Projects";
         Name = "Recent Unity Projects";
+        // Command Palette keys pins, aliases and hotkeys on this id. It is the one it derived up
+        // to 1.1.0 from the old "Unity Projects" label, so it must never change.
+        Id = "YidiMao.CommandPalette-Unity_qg6n6s88r82jc!App!ID165609842429772623";
         ShowDetails = _settingsManager.ShowDetails;
         _settingsManager.Settings.SettingsChanged += OnSettingsChanged;
         _watcher = new HubDataWatcher(Resources.UnityHubDir, () => RaiseItemsChanged());
