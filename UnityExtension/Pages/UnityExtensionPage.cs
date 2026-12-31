@@ -273,25 +273,17 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
         bool showEditorVersionTag
     )
     {
-        var defaultCommand = new OpenUnityCommand(project);
+        // Only Hub 4 (hub.db) entries can be removed; Hub 3 JSON is never written.
+        var removeCommand = project.FromHubDb
+            ? new RemoveProjectsCommand(new[] { project }, () => RaiseItemsChanged())
+            : null;
+        var defaultCommand = new OpenUnityCommand(project, removeCommand);
 
-        // Keep the More menu <= 5 items, grouped by verb: Open ... -> Copy ... -> Remove ... at the bottom.
+        // Keep the More menu <= 5 items, most used first (the first is the secondary action), Remove ... at the bottom.
         var contextCommands = new List<IContextItem>();
 
         if (project.Exists)
         {
-            var consoleCommand = OpenInConsoleCommand.FromDirectory(project.Path);
-            consoleCommand.Name = "Open in Console";
-            contextCommands.Add(
-                new CommandContextItem(consoleCommand)
-                {
-                    RequestedShortcut = KeyChordHelpers.FromModifiers(
-                        ctrl: true,
-                        shift: true,
-                        vkey: VirtualKey.R
-                    ),
-                }
-            );
             contextCommands.Add(
                 new CommandContextItem(new OpenExplorerCommand(project))
                 {
@@ -306,6 +298,18 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
             {
                 contextCommands.Add(new CommandContextItem(new OpenSolutionCommand(sln)));
             }
+            var consoleCommand = OpenInConsoleCommand.FromDirectory(project.Path);
+            consoleCommand.Name = "Open in Console";
+            contextCommands.Add(
+                new CommandContextItem(consoleCommand)
+                {
+                    RequestedShortcut = KeyChordHelpers.FromModifiers(
+                        ctrl: true,
+                        shift: true,
+                        vkey: VirtualKey.R
+                    ),
+                }
+            );
         }
 
         contextCommands.Add(
@@ -319,14 +323,11 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
             }
         );
 
-        // Only Hub 4 (hub.db) entries can be removed; Hub 3 JSON is never written.
-        if (project.FromHubDb)
+        if (removeCommand is not null)
         {
             contextCommands.Add(new Separator());
             contextCommands.Add(
-                new CommandContextItem(
-                    new RemoveProjectsCommand(new[] { project }, () => RaiseItemsChanged())
-                )
+                new CommandContextItem(removeCommand)
                 {
                     IsCritical = true,
                     RequestedShortcut = KeyChordHelpers.FromModifiers(

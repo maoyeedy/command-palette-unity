@@ -44,6 +44,19 @@ internal sealed partial class RemoveProjectsCommand : InvokableCommand
         );
     }
 
+    /// <summary>Asks the same question from Enter on a project whose folder is missing.</summary>
+    internal CommandResult ConfirmMissing() =>
+        CommandResult.Confirm(
+            new ConfirmationArgs
+            {
+                Title = "Project folder not found",
+                Description =
+                    $"{_projects[0].Title}\n{_projects[0].Path}\n\nRemove it from Unity Hub? If it is on a drive that is not connected, cancel and connect the drive first.",
+                PrimaryCommand = new ConfirmedCommand(_projects, _onRemoved),
+                IsPrimaryCommandCritical = true,
+            }
+        );
+
     private sealed partial class ConfirmedCommand : InvokableCommand
     {
         private readonly IReadOnlyList<UnityProject> _projects;
