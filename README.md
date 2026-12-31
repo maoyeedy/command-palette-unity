@@ -14,9 +14,9 @@ The Microsoft Store is the only supported install. The packages on [Releases](ht
 
 ## What it does
 
-- Lists the projects Unity Hub knows about, by recency, name or editor version, with favorites first and version groups if you like.
+- Lists the projects Unity Hub knows about by recency, name or editor version, with favorites first and version groups if you like.
 - Opens a project straight in its matching Unity Editor. If that version is missing, it can ask Unity Hub to install it.
-- Shows path, tags, Git repository, render pipeline and build target beside the list, when Hub has recorded them.
+- Shows path, last modified time, tags, Git repository, render pipeline and target platform beside the list, when Unity Hub has recorded them.
 - Opens the project folder, a console or the solution file, and copies the path.
 - Removes one, all missing or all entries from Unity Hub's list, after you confirm. Project folders are not deleted.
 - Adds projects from disk to Unity Hub's list: pick folders or scan a parent folder, then confirm the selection.

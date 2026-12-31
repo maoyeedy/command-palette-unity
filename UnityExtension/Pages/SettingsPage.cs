@@ -171,9 +171,8 @@ internal sealed partial class SettingsPage : ContentPage
             }
 
             TemplateJson = BuildIdleTemplate(message, isError);
-            return CommandResult.ShowToast(
-                new ToastArgs { Message = message, Result = CommandResult.KeepOpen() }
-            );
+            // The inline status already reports the result.
+            return CommandResult.KeepOpen();
         }
 
         private List<UnityProjectCandidate> ReadSelectedCandidates(string inputs)
@@ -318,7 +317,7 @@ internal sealed partial class SettingsPage : ContentPage
                 );
                 WriteTextBlock(
                     writer,
-                    "Pick project folders or scan a parent folder for Unity Hub v4. Nothing is added until you confirm.",
+                    "Select project folders or scan a parent folder. Unity Hub v4 is required, and nothing is added until you confirm.",
                     isSubtle: true,
                     spacing: "small"
                 );
@@ -392,7 +391,7 @@ internal sealed partial class SettingsPage : ContentPage
                     writer.WriteStartObject();
                     writer.WriteString(
                         "title",
-                        $"{candidate.Title} ({candidate.Version}) - {UnityExtensionPage.ShortenHomePath(candidate.Path)}"
+                        $"{candidate.Title} ({ProjectDisplay.EditorVersion(candidate.Version)}) - {UnityExtensionPage.ShortenHomePath(candidate.Path)}"
                     );
                     writer.WriteString("value", i.ToString(CultureInfo.InvariantCulture));
                     writer.WriteEndObject();
@@ -493,7 +492,7 @@ internal sealed partial class SettingsPage : ContentPage
                 },
                 {
                   "type": "TextBlock",
-                  "text": "Clears the Unity Hub v4 project list. No files or folders are deleted.",
+                  "text": "Removes every project from the Unity Hub v4 list. No files or folders are deleted.",
                   "wrap": true,
                   "isSubtle": true,
                   "spacing": "small"
@@ -524,7 +523,7 @@ internal sealed partial class SettingsPage : ContentPage
                 },
                 {
                   "type": "TextBlock",
-                  "text": "Clears all projects from the Unity Hub v4 project list. No files or folders are deleted.",
+                  "text": "Removes every project from the Unity Hub v4 list. No files or folders are deleted.",
                   "color": "attention",
                   "wrap": true,
                   "spacing": "small"

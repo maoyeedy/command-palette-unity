@@ -10,7 +10,7 @@ internal sealed partial class OpenExplorerCommand : InvokableCommand
 
     public OpenExplorerCommand(UnityProject project)
     {
-        Name = "Open in Explorer";
+        Name = "Show in Explorer";
         Icon = Resources.IconFolder;
 
         _projectPath = project.Path;

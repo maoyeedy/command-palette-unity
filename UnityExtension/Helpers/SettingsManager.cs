@@ -54,29 +54,29 @@ internal sealed class SettingsManager : JsonSettingsManager
 
         GroupFavoritesFirstSetting = new ToggleSetting(
             key: "groupFavoritesFirst",
-            label: "Group favorites first",
-            description: "Pin Unity Hub favorites to the top of the list",
+            label: "Show favorites first",
+            description: "List Unity Hub favorites before other projects",
             defaultValue: true
         );
 
         GroupByEditorVersionSetting = new ToggleSetting(
             key: "groupByEditorVersion",
             label: "Group by editor version",
-            description: "Organize projects under section headers by Unity editor version",
+            description: "Use a separate section for each editor version",
             defaultValue: true
         );
 
         HideMissingProjectsSetting = new ToggleSetting(
             key: "hideMissingProjects",
             label: "Hide missing projects",
-            description: "Hide projects whose folder no longer exists on disk",
+            description: "Hide projects whose folders cannot be found",
             defaultValue: false
         );
 
         ShowDetailsSetting = new ToggleSetting(
             key: "showDetails",
             label: "Show details pane",
-            description: "Show editor version, path, tags, Git repo, and pipeline beside the list",
+            description: "Show project information beside the list",
             defaultValue: true
         );
 

@@ -31,7 +31,7 @@ internal sealed partial class OpenUnityCommand : InvokableCommand
         // deleted after the list was built).
         if (!Directory.Exists(_projectPath))
         {
-            return CommandResult.ShowToast($"Project folder no longer exists:\n{_projectPath}");
+            return CommandResult.ShowToast($"Project folder not found:\n{_projectPath}");
         }
 
         // Lazy-load and re-check on miss so newly installed editors work immediately.
@@ -56,7 +56,7 @@ internal sealed partial class OpenUnityCommand : InvokableCommand
             }
 
             return CommandResult.ShowToast(
-                $"Unity {_projectVersion} not found. Please install through Unity Hub."
+                $"Unity {_projectVersion} is not installed. Install it in Unity Hub."
             );
         }
 
