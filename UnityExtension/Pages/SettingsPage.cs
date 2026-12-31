@@ -82,7 +82,7 @@ internal sealed partial class SettingsPage : ContentPage
             var dbPath = Path.Combine(Resources.UnityHubDir, "hub.db");
             if (HubDatabase.TryReadProjects(dbPath, out var existingRows) != HubDbStatus.Ok)
             {
-                TemplateJson = BuildIdleTemplate("Unity Hub v4 (hub.db) not found.", isError: true);
+                TemplateJson = BuildIdleTemplate("Unity Hub v4 was not found.", isError: true);
                 return CommandResult.KeepOpen();
             }
 
@@ -171,9 +171,8 @@ internal sealed partial class SettingsPage : ContentPage
             }
 
             TemplateJson = BuildIdleTemplate(message, isError);
-            return CommandResult.ShowToast(
-                new ToastArgs { Message = message, Result = CommandResult.KeepOpen() }
-            );
+            // The inline status already reports the result.
+            return CommandResult.KeepOpen();
         }
 
         private List<UnityProjectCandidate> ReadSelectedCandidates(string inputs)
@@ -318,7 +317,7 @@ internal sealed partial class SettingsPage : ContentPage
                 );
                 WriteTextBlock(
                     writer,
-                    "Pick project folders or scan a parent folder for Unity Hub v4. Nothing is added until you confirm.",
+                    "Scanning finds projects up to four folders deep. You choose which ones to add. Requires Unity Hub v4.",
                     isSubtle: true,
                     spacing: "small"
                 );
@@ -392,7 +391,7 @@ internal sealed partial class SettingsPage : ContentPage
                     writer.WriteStartObject();
                     writer.WriteString(
                         "title",
-                        $"{candidate.Title} ({candidate.Version}) - {UnityExtensionPage.ShortenHomePath(candidate.Path)}"
+                        $"{candidate.Title} ({ProjectDisplay.EditorVersion(candidate.Version)}) - {UnityExtensionPage.ShortenHomePath(candidate.Path)}"
                     );
                     writer.WriteString("value", i.ToString(CultureInfo.InvariantCulture));
                     writer.WriteEndObject();
@@ -493,7 +492,7 @@ internal sealed partial class SettingsPage : ContentPage
                 },
                 {
                   "type": "TextBlock",
-                  "text": "Clears the Unity Hub v4 project list. No files or folders are deleted.",
+                  "text": "Project folders stay on disk, but favorites and tags are lost. Requires Unity Hub v4.",
                   "wrap": true,
                   "isSubtle": true,
                   "spacing": "small"
@@ -524,7 +523,7 @@ internal sealed partial class SettingsPage : ContentPage
                 },
                 {
                   "type": "TextBlock",
-                  "text": "Clears all projects from the Unity Hub v4 project list. No files or folders are deleted.",
+                  "text": "Project folders stay on disk, but favorites and tags are lost. Requires Unity Hub v4.",
                   "color": "attention",
                   "wrap": true,
                   "spacing": "small"

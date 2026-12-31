@@ -22,7 +22,7 @@ internal sealed partial class RemoveProjectsCommand : InvokableCommand
         Name =
             projects.Count == 1
                 ? "Remove from Unity Hub"
-                : $"Remove all missing ({projects.Count})";
+                : $"Remove {projects.Count} missing projects from Unity Hub";
         Icon = Resources.IconRemove;
     }
 
@@ -30,8 +30,8 @@ internal sealed partial class RemoveProjectsCommand : InvokableCommand
     {
         var description =
             _projects.Count == 1
-                ? $"{_projects[0].Title}\n{_projects[0].Path}\n\nRemoves the entry from Unity Hub. The project folder is not deleted."
-                : $"Removes {_projects.Count} projects whose folders are gone from Unity Hub.";
+                ? $"{_projects[0].Title}\n{_projects[0].Path}\n\nThe project folder stays on disk, but its favorite star and tags are lost."
+                : "Their favorite stars and tags are lost. Projects on a drive that is not connected count as missing too.";
 
         return CommandResult.Confirm(
             new ConfirmationArgs
@@ -43,6 +43,19 @@ internal sealed partial class RemoveProjectsCommand : InvokableCommand
             }
         );
     }
+
+    /// <summary>Asks the same question from Enter on a project whose folder is missing.</summary>
+    internal CommandResult ConfirmMissing() =>
+        CommandResult.Confirm(
+            new ConfirmationArgs
+            {
+                Title = "Project folder not found",
+                Description =
+                    $"{_projects[0].Title}\n{_projects[0].Path}\n\nRemove it from Unity Hub? Its favorite star and tags are lost. If it is on a drive that is not connected, connect the drive instead.",
+                PrimaryCommand = new ConfirmedCommand(_projects, _onRemoved),
+                IsPrimaryCommandCritical = true,
+            }
+        );
 
     private sealed partial class ConfirmedCommand : InvokableCommand
     {
@@ -63,17 +76,19 @@ internal sealed partial class RemoveProjectsCommand : InvokableCommand
             var removed = _projects.Count(p => HubDatabase.TryRemoveProject(dbPath, p.Path));
             _onRemoved();
 
-            var message =
-                removed == _projects.Count
-                    ? (
-                        removed == 1
-                            ? $"Removed {_projects[0].Title} from Unity Hub"
-                            : $"Removed {removed} projects from Unity Hub"
-                    )
-                    : $"Removed {removed} of {_projects.Count}. Unity Hub may be busy; try again.";
+            if (removed == _projects.Count)
+            {
+                // The refreshed list already shows the result.
+                return CommandResult.KeepOpen();
+            }
 
             return CommandResult.ShowToast(
-                new ToastArgs { Message = message, Result = CommandResult.KeepOpen() }
+                new ToastArgs
+                {
+                    Message =
+                        $"Removed {removed} of {_projects.Count} projects from Unity Hub. Unity Hub may be busy; try again.",
+                    Result = CommandResult.KeepOpen(),
+                }
             );
         }
     }

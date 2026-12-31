@@ -22,8 +22,9 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
     {
         _settingsManager = settingsManager;
         Icon = Resources.IconUnity;
-        Title = "Recent Unity Projects";
-        Name = "Recent Unity Projects";
+        Title = "Projects for Unity";
+        Name = "Projects for Unity";
+        PlaceholderText = "Search projects";
         // Command Palette keys pins, aliases and hotkeys on this id. It is the one it derived up
         // to 1.1.0 from the old "Unity Projects" label, so it must never change.
         Id = "YidiMao.CommandPalette-Unity_qg6n6s88r82jc!App!ID165609842429772623";
@@ -51,26 +52,17 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
 
         try
         {
-            var projects = ProjectParser.GetUnityProjects();
+            var allProjects = ProjectParser.GetUnityProjects();
+            var projects = allProjects;
 
             if (_settingsManager.HideMissingProjects)
             {
                 projects = projects.Where(p => p.Exists).ToList();
             }
 
-            if (projects.Count == 0)
-            {
-                items.Add(
-                    new ListItem(new NoOpCommand())
-                    {
-                        Title = "No Unity projects found",
-                        Subtitle =
-                            "Make sure you have Unity Hub installed and have opened projects with it",
-                        Icon = Resources.IconUrl,
-                    }
-                );
-            }
-            else
+            EmptyContent = CreateEmptyContent(projects.Count, allProjects.Count);
+
+            if (projects.Count > 0)
             {
                 var missing = projects.Where(p => !p.Exists && p.FromHubDb).ToList();
 
@@ -93,9 +85,17 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
                             _settingsManager.GroupFavoritesFirst
                         );
                         var groupItems = orderedGroup
-                            .Select(p => (IListItem)CreateProjectListItem(p, missing))
+                            .Select(p =>
+                                (IListItem)CreateProjectListItem(
+                                    p,
+                                    missing,
+                                    showEditorVersionTag: false
+                                )
+                            )
                             .ToArray();
-                        items.AddRange(new Section(group.Key, groupItems));
+                        items.AddRange(
+                            new Section(ProjectDisplay.EditorVersion(group.Key), groupItems)
+                        );
                     }
                 }
                 else
@@ -105,24 +105,47 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
                         _settingsManager.SortOrder,
                         _settingsManager.GroupFavoritesFirst
                     );
-                    items.AddRange(ordered.Select(p => CreateProjectListItem(p, missing)));
+                    items.AddRange(
+                        ordered.Select(p =>
+                            CreateProjectListItem(p, missing, showEditorVersionTag: true)
+                        )
+                    );
                 }
             }
         }
         catch (Exception ex)
         {
-            items.Add(
-                new ListItem(new NoOpCommand())
-                {
-                    Title = "Error loading Unity projects",
-                    Subtitle = ex.Message,
-                    Icon = Resources.IconUrl,
-                }
-            );
+            items.Clear();
+            EmptyContent = new CommandItem(new NoOpCommand())
+            {
+                Title = "Couldn't load Unity projects",
+                Subtitle = ex.Message,
+                Icon = Resources.IconUrl,
+            };
         }
 
         IsLoading = false;
         return items.ToArray();
+    }
+
+    internal static CommandItem CreateEmptyContent(int visibleProjectCount, int totalProjectCount)
+    {
+        var title =
+            visibleProjectCount > 0 ? "No matching Unity projects"
+            : totalProjectCount > 0 ? "All Unity projects are missing"
+            : "No Unity projects found";
+        var subtitle =
+            visibleProjectCount > 0 ? "Try a different search."
+            : totalProjectCount > 0
+                ? "Turn off \"Hide missing projects\" in extension settings to show them."
+            : "Add or open a project in Unity Hub to see it here.";
+
+        return new CommandItem(new NoOpCommand())
+        {
+            Title = title,
+            Subtitle = subtitle,
+            Icon = Resources.IconUrl,
+        };
     }
 
     internal static List<UnityProject> OrderProjects(
@@ -244,27 +267,23 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
         }
     }
 
-    private ListItem CreateProjectListItem(UnityProject project, List<UnityProject> missing)
+    private ListItem CreateProjectListItem(
+        UnityProject project,
+        List<UnityProject> missing,
+        bool showEditorVersionTag
+    )
     {
-        var defaultCommand = new OpenUnityCommand(project);
+        // Only Hub 4 (hub.db) entries can be removed; Hub 3 JSON is never written.
+        var removeCommand = project.FromHubDb
+            ? new RemoveProjectsCommand(new[] { project }, () => RaiseItemsChanged())
+            : null;
+        var defaultCommand = new OpenUnityCommand(project, removeCommand);
 
-        // Keep the More menu <= 5 items, grouped by verb: Open ... -> Copy ... -> Remove ... at the bottom.
+        // Keep the More menu <= 5 items, most used first (the first is the secondary action), Remove ... at the bottom.
         var contextCommands = new List<IContextItem>();
 
         if (project.Exists)
         {
-            var consoleCommand = OpenInConsoleCommand.FromDirectory(project.Path);
-            consoleCommand.Name = "Open in Console";
-            contextCommands.Add(
-                new CommandContextItem(consoleCommand)
-                {
-                    RequestedShortcut = KeyChordHelpers.FromModifiers(
-                        ctrl: true,
-                        shift: true,
-                        vkey: VirtualKey.R
-                    ),
-                }
-            );
             contextCommands.Add(
                 new CommandContextItem(new OpenExplorerCommand(project))
                 {
@@ -277,8 +296,29 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
             );
             if (OpenSolutionCommand.TryFindSolutionFile(project.Path, project.Title) is { } sln)
             {
-                contextCommands.Add(new CommandContextItem(new OpenSolutionCommand(sln)));
+                contextCommands.Add(
+                    new CommandContextItem(new OpenSolutionCommand(sln))
+                    {
+                        RequestedShortcut = KeyChordHelpers.FromModifiers(
+                            ctrl: true,
+                            shift: true,
+                            vkey: VirtualKey.S
+                        ),
+                    }
+                );
             }
+            var consoleCommand = OpenInConsoleCommand.FromDirectory(project.Path);
+            consoleCommand.Name = "Open in Console";
+            contextCommands.Add(
+                new CommandContextItem(consoleCommand)
+                {
+                    RequestedShortcut = KeyChordHelpers.FromModifiers(
+                        ctrl: true,
+                        shift: true,
+                        vkey: VirtualKey.R
+                    ),
+                }
+            );
         }
 
         contextCommands.Add(
@@ -292,13 +332,11 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
             }
         );
 
-        // Only Hub 4 (hub.db) entries can be removed; Hub 3 JSON is never written.
-        if (project.FromHubDb)
+        if (removeCommand is not null)
         {
+            contextCommands.Add(new Separator());
             contextCommands.Add(
-                new CommandContextItem(
-                    new RemoveProjectsCommand(new[] { project }, () => RaiseItemsChanged())
-                )
+                new CommandContextItem(removeCommand)
                 {
                     IsCritical = true,
                     RequestedShortcut = KeyChordHelpers.FromModifiers(
@@ -339,14 +377,17 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
             tags.Add(new Tag("Missing") { Foreground = ColorHelpers.FromRgb(224, 108, 117) });
         }
 
-        tags.Add(new Tag(project.Version));
+        if (showEditorVersionTag)
+        {
+            tags.Add(new Tag(ProjectDisplay.EditorVersion(project.Version)));
+        }
 
         var displayPath = ShortenHomePath(project.Path);
 
         return new ListItem(defaultCommand)
         {
             Title = project.Title,
-            Subtitle = project.Exists ? displayPath : $"{displayPath}  (folder not found)",
+            Subtitle = displayPath,
             Icon = project.Exists ? Resources.IconUnity : Resources.IconMissing,
             Tags = tags.ToArray(),
             Details = _settingsManager.ShowDetails ? BuildDetails(project) : null,
@@ -354,15 +395,15 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
         };
     }
 
-    private static Details BuildDetails(UnityProject project)
+    internal static Details BuildDetails(UnityProject project)
     {
         var metadata = new List<IDetailsElement>();
         if (FormatRelativeTime(project.LastModified) is { } modified)
         {
-            metadata.Add(TextDetail("Modified", modified));
+            metadata.Add(TextDetail("Last modified", modified));
         }
 
-        metadata.Add(TextDetail("Editor", project.Version));
+        // The list cuts long paths, so the full one belongs here.
         if (project.Exists && TryBuildFolderUri(project.Path) is { } folderUri)
         {
             metadata.Add(
@@ -414,22 +455,19 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
             }
         }
 
-        if (!string.IsNullOrEmpty(project.RenderPipeline))
+        if (ProjectDisplay.RenderPipeline(project.RenderPipeline) is { Length: > 0 } pipeline)
         {
-            metadata.Add(TextDetail("Render pipeline", project.RenderPipeline));
+            metadata.Add(TextDetail("Render pipeline", pipeline));
         }
 
         if (!string.IsNullOrEmpty(project.BuildTarget))
         {
-            metadata.Add(TextDetail("Build target", project.BuildTarget));
+            metadata.Add(
+                TextDetail("Target platform", ProjectDisplay.TargetPlatform(project.BuildTarget))
+            );
         }
 
-        return new Details
-        {
-            Title = project.Title,
-            Body = project.Exists ? string.Empty : "Project folder was not found on disk.",
-            Metadata = metadata.ToArray(),
-        };
+        return new Details { Title = project.Title, Metadata = metadata.ToArray() };
     }
 
     private static DetailsElement TextDetail(string key, string value) =>

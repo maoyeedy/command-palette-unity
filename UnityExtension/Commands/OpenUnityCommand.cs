@@ -12,9 +12,12 @@ internal sealed partial class OpenUnityCommand : InvokableCommand
     private readonly string _projectPath;
     private readonly string _projectVersion;
     private readonly string _changeset;
+    private readonly RemoveProjectsCommand? _removeCommand;
     private string? _editorPath;
 
-    public OpenUnityCommand(UnityProject project)
+    /// <param name="project">The project to open.</param>
+    /// <param name="removeCommand">Offered when the folder is missing; null when the entry cannot be removed.</param>
+    public OpenUnityCommand(UnityProject project, RemoveProjectsCommand? removeCommand = null)
     {
         Name = "Open in Unity";
         Icon = Resources.IconUnity;
@@ -22,6 +25,7 @@ internal sealed partial class OpenUnityCommand : InvokableCommand
         _projectPath = project.Path;
         _projectVersion = project.Version;
         _changeset = project.Changeset;
+        _removeCommand = removeCommand;
     }
 
     public override CommandResult Invoke()
@@ -31,7 +35,8 @@ internal sealed partial class OpenUnityCommand : InvokableCommand
         // deleted after the list was built).
         if (!Directory.Exists(_projectPath))
         {
-            return CommandResult.ShowToast($"Project folder no longer exists:\n{_projectPath}");
+            return _removeCommand?.ConfirmMissing()
+                ?? CommandResult.ShowToast($"Project folder not found:\n{_projectPath}");
         }
 
         // Lazy-load and re-check on miss so newly installed editors work immediately.
@@ -56,7 +61,7 @@ internal sealed partial class OpenUnityCommand : InvokableCommand
             }
 
             return CommandResult.ShowToast(
-                $"Unity {_projectVersion} not found. Please install through Unity Hub."
+                $"Unity {_projectVersion} is not installed. Install it in Unity Hub."
             );
         }
 
