@@ -82,7 +82,7 @@ internal sealed partial class SettingsPage : ContentPage
             var dbPath = Path.Combine(Resources.UnityHubDir, "hub.db");
             if (HubDatabase.TryReadProjects(dbPath, out var existingRows) != HubDbStatus.Ok)
             {
-                TemplateJson = BuildIdleTemplate("Unity Hub v4 (hub.db) not found.", isError: true);
+                TemplateJson = BuildIdleTemplate("Unity Hub v4 was not found.", isError: true);
                 return CommandResult.KeepOpen();
             }
 
@@ -317,7 +317,7 @@ internal sealed partial class SettingsPage : ContentPage
                 );
                 WriteTextBlock(
                     writer,
-                    "Select project folders or scan a parent folder. Unity Hub v4 is required, and nothing is added until you confirm.",
+                    "Scanning finds projects up to four folders deep. You choose which ones to add. Requires Unity Hub v4.",
                     isSubtle: true,
                     spacing: "small"
                 );
@@ -492,7 +492,7 @@ internal sealed partial class SettingsPage : ContentPage
                 },
                 {
                   "type": "TextBlock",
-                  "text": "Removes every project from the Unity Hub v4 list. No files or folders are deleted.",
+                  "text": "Project folders stay on disk, but favorites and tags are lost. Requires Unity Hub v4.",
                   "wrap": true,
                   "isSubtle": true,
                   "spacing": "small"
@@ -523,7 +523,7 @@ internal sealed partial class SettingsPage : ContentPage
                 },
                 {
                   "type": "TextBlock",
-                  "text": "Removes every project from the Unity Hub v4 list. No files or folders are deleted.",
+                  "text": "Project folders stay on disk, but favorites and tags are lost. Requires Unity Hub v4.",
                   "color": "attention",
                   "wrap": true,
                   "spacing": "small"

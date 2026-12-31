@@ -296,7 +296,16 @@ internal sealed partial class UnityExtensionPage : ListPage, IDisposable
             );
             if (OpenSolutionCommand.TryFindSolutionFile(project.Path, project.Title) is { } sln)
             {
-                contextCommands.Add(new CommandContextItem(new OpenSolutionCommand(sln)));
+                contextCommands.Add(
+                    new CommandContextItem(new OpenSolutionCommand(sln))
+                    {
+                        RequestedShortcut = KeyChordHelpers.FromModifiers(
+                            ctrl: true,
+                            shift: true,
+                            vkey: VirtualKey.S
+                        ),
+                    }
+                );
             }
             var consoleCommand = OpenInConsoleCommand.FromDirectory(project.Path);
             consoleCommand.Name = "Open in Console";

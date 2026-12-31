@@ -30,8 +30,8 @@ internal sealed partial class RemoveProjectsCommand : InvokableCommand
     {
         var description =
             _projects.Count == 1
-                ? $"{_projects[0].Title}\n{_projects[0].Path}\n\nRemoves the entry from Unity Hub. The project folder is not deleted."
-                : $"Removes {_projects.Count} missing projects from Unity Hub. No project files are deleted.";
+                ? $"{_projects[0].Title}\n{_projects[0].Path}\n\nThe project folder stays on disk, but its favorite star and tags are lost."
+                : "Their favorite stars and tags are lost. Projects on a drive that is not connected count as missing too.";
 
         return CommandResult.Confirm(
             new ConfirmationArgs
@@ -51,7 +51,7 @@ internal sealed partial class RemoveProjectsCommand : InvokableCommand
             {
                 Title = "Project folder not found",
                 Description =
-                    $"{_projects[0].Title}\n{_projects[0].Path}\n\nRemove it from Unity Hub? If it is on a drive that is not connected, cancel and connect the drive first.",
+                    $"{_projects[0].Title}\n{_projects[0].Path}\n\nRemove it from Unity Hub? Its favorite star and tags are lost. If it is on a drive that is not connected, connect the drive instead.",
                 PrimaryCommand = new ConfirmedCommand(_projects, _onRemoved),
                 IsPrimaryCommandCritical = true,
             }

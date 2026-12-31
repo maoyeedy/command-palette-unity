@@ -22,7 +22,7 @@ internal sealed partial class OpenSolutionCommand : InvokableCommand
     {
         if (!File.Exists(_solutionPath))
         {
-            return CommandResult.ShowToast($"Solution file no longer exists:\n{_solutionPath}");
+            return CommandResult.ShowToast($"Solution file not found:\n{_solutionPath}");
         }
 
         try

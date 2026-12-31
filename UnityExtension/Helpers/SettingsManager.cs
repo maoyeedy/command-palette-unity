@@ -40,7 +40,8 @@ internal sealed class SettingsManager : JsonSettingsManager
         SortOrderSetting = new ChoiceSetSetting(
             key: "sortOrder",
             label: "Sort projects by",
-            description: "Order used in the project list",
+            // The settings page shows a choice's description as its label.
+            description: "Sort projects by",
             choices: new List<ChoiceSetSetting.Choice>
             {
                 new("Recently modified", SortRecent),
@@ -55,28 +56,28 @@ internal sealed class SettingsManager : JsonSettingsManager
         GroupFavoritesFirstSetting = new ToggleSetting(
             key: "groupFavoritesFirst",
             label: "Show favorites first",
-            description: "List Unity Hub favorites before other projects",
+            description: "Star a project in Unity Hub to make it a favorite",
             defaultValue: true
         );
 
         GroupByEditorVersionSetting = new ToggleSetting(
             key: "groupByEditorVersion",
             label: "Group by editor version",
-            description: "Use a separate section for each editor version",
+            description: "Newest version first. Sorting and favorites apply within each version",
             defaultValue: true
         );
 
         HideMissingProjectsSetting = new ToggleSetting(
             key: "hideMissingProjects",
             label: "Hide missing projects",
-            description: "Hide projects whose folders cannot be found",
+            description: "Their folder was moved, deleted, or is on a drive that is not connected",
             defaultValue: false
         );
 
         ShowDetailsSetting = new ToggleSetting(
             key: "showDetails",
             label: "Show details pane",
-            description: "Show project information beside the list",
+            description: "Adds the full path, tags, Git repository, render pipeline and target platform",
             defaultValue: true
         );
 
