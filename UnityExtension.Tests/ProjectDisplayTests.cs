@@ -82,10 +82,7 @@ public sealed class ProjectDisplayTests
     {
         var project = new UnityProject { Path = @"C:\Gone", RenderPipeline = "UNKNOWN" };
 
-        Assert.Equal(
-            "Path",
-            Assert.Single(UnityExtensionPage.BuildDetails(project).Metadata).Key
-        );
+        Assert.Equal("Path", Assert.Single(UnityExtensionPage.BuildDetails(project).Metadata).Key);
     }
 
     [Theory]
