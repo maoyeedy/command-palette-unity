@@ -125,7 +125,7 @@ The workflow's `PACKAGE_DIR` must stay absolute (`${{ github.workspace }}\...`):
 
 **Cert expiry:** the self-signed cert (thumbprint `2263BE55...03DE`) is valid until **2027-05-17**. Store releases are unaffected (the Store re-signs), but GitHub-release signing and sideload trust need a new cert by then. Renew by April 2027: create a new cert with the same Subject (the manifest `Publisher`), replace the `MSIX_PFX_BASE64` and `MSIX_PFX_PASSWORD` secrets, run the dry run, and tell sideload testers to trust the new `.cer`.
 
-**Dry run:** `gh workflow run release-msix.yml --ref <branch>` (or Actions > Release MSIX > Run workflow) builds, signs, verifies and uploads the artifact without creating a release or touching the Store. Use it to test workflow changes (including action bumps) before tagging; the GitHub release and `store-publish` steps run only for tags.
+**Dry run:** a PR that changes `ci.yml` or `release-msix.yml` (not from a fork or Dependabot), or `gh workflow run release-msix.yml --ref <branch>` (Actions > Release MSIX > Run workflow), runs the CI gate, builds, signs, verifies and uploads the artifact without creating a release or touching the Store. Use it to test workflow changes (including action bumps) before tagging; only a tag push publishes.
 
 **Shared workflow:** `release-msix.yml` is a thin caller for the reusable workflow in the public `maoyeedy/cmdpal-workflows` repo (`.github/workflows/release-msix.yml@main`; public callers cannot call workflows in private repos, hence the dedicated public repo). Per-product values are caller inputs; the job split and logic live there so one fix reaches every extension repo.
 
